@@ -1,3 +1,19 @@
+> [!NOTE]
+> This fork adds the package `foundationpose`: estimation and tracking with the released weights in plain PyTorch. Nothing has to be compiled, and nvdiffrast, PyTorch3D, Warp and Kornia are not needed. The original code is unchanged.
+>
+> ```bash
+> pip install -e .
+> ```
+> ```python
+> from foundationpose import PoseEstimator
+>
+> estimator = PoseEstimator("weights")           # the two folders from "Data prepare" below
+> model = estimator.prepare_object(mesh)         # a trimesh, in meters
+> pose = estimator.estimate(model, rgb, depth, K, mask)     # first image
+> pose = estimator.refine(model, next_rgb, next_depth, K, pose)  # the images after it
+> ```
+> The license of FoundationPose applies: for research and evaluation only.
+
 # FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects
 [[Paper]](https://arxiv.org/abs/2312.08344) [[Website]](https://nvlabs.github.io/FoundationPose/)
 

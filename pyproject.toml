@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foundationpose"
+version = "1.0.0"
+description = "Pose estimation and tracking of objects with FoundationPose, in plain PyTorch"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["numpy", "pillow", "scipy", "torch>=2.0", "trimesh"]
+
+[tool.setuptools]
+packages = ["foundationpose"]
